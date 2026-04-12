@@ -12,7 +12,7 @@ public class TileDeck
         var xmlString = FileAccess.GetFileAsString("res://XML/data/TileDeck.xml");
         XDocument doc = XDocument.Parse(xmlString);
 
-        var count = int.Parse(doc.Root.Element("count").Value);
+        var count = int.Parse(doc!.Root!.Element("count")!.Value);
 
         var numbers = GetShuffledNumbersList(rng, doc, count);
         var icons = GetShuffledIconsList(rng, doc, count);
@@ -24,11 +24,21 @@ public class TileDeck
         }
     }
 
+    public TileInfo? DrawTile()
+    {
+        if (_tiles.Count == 0)
+            return null;
+
+        var tile = _tiles[0];
+        _tiles.RemoveAt(0);
+        return tile;
+    }
+
     private List<int> GetShuffledNumbersList(Random rng, XDocument doc, int count)
     {
-        var numberRange = doc.Root.Element("tileNumbers").Element("numberRange");
-        var min = (int)numberRange.Element("min");
-        var max = (int)numberRange.Element("max");
+        var numberRange = doc!.Root!.Element("tileNumbers")!.Element("numberRange");
+        var min = (int)numberRange!.Element("min")!;
+        var max = (int)numberRange!.Element("max")!;
 
         var numbers = new List<int>();
         while (numbers.Count < count)
@@ -44,9 +54,9 @@ public class TileDeck
 
     private List<string> GetShuffledWallsList(Random rng, XDocument doc, int count)
     {
-        var walls = doc.Root.Element("tileWalls").Elements("TileWall").Select(x => new {
-            Count = (int)x.Element("count"),
-            Placement = (string)x.Element("placement")
+        var walls = doc!.Root!.Element("tileWalls")!.Elements("TileWall").Select(x => new {
+            Count = (int)x!.Element("count")!,
+            Placement = (string)x!.Element("placement")!
         }).ToList();
 
         var wallValues = new List<string>();
@@ -61,21 +71,21 @@ public class TileDeck
         return wallValues;
     }
 
-    private List<string> GetShuffledIconsList(Random rng, XDocument doc, int count)
+    private List<string?> GetShuffledIconsList(Random rng, XDocument doc, int count)
     {
-        var icons = doc.Root.Element("tileIcons").Elements("TileIcon").Select(x => new {
-            Count = (int)x.Element("count"),
-            Type = (string)x.Element("type")
+        var icons = doc!.Root!.Element("tileIcons")!.Elements("TileIcon").Select(x => new {
+            Count = (int)x!.Element("count")!,
+            Type = (string)x!.Element("type")!
         }).ToList();
 
-        var iconValues = new List<string>();
+        var iconValues = new List<string?>();
         icons.ForEach(icon => {
             for (int i = 0; i < icon.Count; i++)
             {
                 iconValues.Add(icon.Type);
             }
         });
-        iconValues.AddRange(Enumerable.Repeat<string>(null, count - iconValues.Count));
+        iconValues.AddRange(Enumerable.Repeat<string?>(null, count - iconValues.Count));
         ShuffleList(rng, iconValues);
         return iconValues;
     }

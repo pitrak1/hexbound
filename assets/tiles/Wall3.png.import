@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk2j8ph82er1h"
-path="res://.godot/imported/Icon_skull.png-45356b2aaf9be752fb992c5034f2000c.ctex"
+uid="uid://dtdd5iobdegeb"
+path="res://.godot/imported/Wall3.png-12f853eaa838338c47835a49ed816ae0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/Icon_skull.png"
-dest_files=["res://.godot/imported/Icon_skull.png-45356b2aaf9be752fb992c5034f2000c.ctex"]
+source_file="res://assets/tiles/Wall3.png"
+dest_files=["res://.godot/imported/Wall3.png-12f853eaa838338c47835a49ed816ae0.ctex"]
 
 [params]
 

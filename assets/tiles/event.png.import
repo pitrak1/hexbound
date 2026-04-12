@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://conlt7vtrcxhd"
-path="res://.godot/imported/event.png-682f445e407b5aca4d9b3fd369e6e39e.ctex"
+uid="uid://bruqpseukoy5a"
+path="res://.godot/imported/Event.png-d9883cb6718dc565c1eb3be65fdf4245.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/event.png"
-dest_files=["res://.godot/imported/event.png-682f445e407b5aca4d9b3fd369e6e39e.ctex"]
+source_file="res://assets/tiles/Event.png"
+dest_files=["res://.godot/imported/Event.png-d9883cb6718dc565c1eb3be65fdf4245.ctex"]
 
 [params]
 

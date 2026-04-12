@@ -1,26 +1,70 @@
 [gd_scene format=3 uid="uid://d1u2j3n1d5uii"]
 
-[ext_resource type="Texture2D" uid="uid://qet05lyhcyn0" path="res://assets/tiles/561Portal.png" id="1_2sjy5"]
+[ext_resource type="Texture2D" uid="uid://d1xjtnb735hf2" path="res://assets/tiles/Base.png" id="1_5f4kx"]
 [ext_resource type="Script" uid="uid://bdshpq3j4mvtf" path="res://scenes/Tile.cs" id="2_vhibn"]
+[ext_resource type="Texture2D" uid="uid://bruqpseukoy5a" path="res://assets/tiles/Event.png" id="3_1ipp3"]
+[ext_resource type="Texture2D" uid="uid://b4egsu3nshngo" path="res://assets/tiles/Wall1.png" id="4_o7uur"]
+[ext_resource type="Texture2D" uid="uid://xdpvu2rl8atu" path="res://assets/tiles/Wall2.png" id="5_yo1t6"]
+[ext_resource type="Texture2D" uid="uid://dtdd5iobdegeb" path="res://assets/tiles/Wall3.png" id="6_sumi4"]
+[ext_resource type="Texture2D" uid="uid://g78vapmbncny" path="res://assets/tiles/Wall4.png" id="7_bnoaj"]
+[ext_resource type="Texture2D" uid="uid://dogw0r6nyt6ym" path="res://assets/tiles/Wall5.png" id="8_x8hoc"]
+[ext_resource type="Texture2D" uid="uid://8hh2er1yt0aw" path="res://assets/tiles/Wall6.png" id="9_fwp2j"]
 
 [node name="Tile" type="Sprite2D" unique_id=258896466]
-position = Vector2(-1, 1)
-texture = ExtResource("1_2sjy5")
+texture = ExtResource("1_5f4kx")
 script = ExtResource("2_vhibn")
 
-[node name="Label" type="Label" parent="." unique_id=733909615]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1636899352]
+texture = ExtResource("3_1ipp3")
+
+[node name="Number" type="Label" parent="." unique_id=733909615]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -447.0
-offset_top = -203.0
+offset_top = -528.0
 offset_right = -253.0
-offset_bottom = -107.0
+offset_bottom = -432.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Coordinates" type="Label" parent="." unique_id=461501850]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -447.0
+offset_top = -163.0
+offset_right = -253.0
+offset_bottom = -67.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 70
 text = "0, 0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Wall1" type="Sprite2D" parent="." unique_id=131776723]
+texture = ExtResource("4_o7uur")
+
+[node name="Wall2" type="Sprite2D" parent="." unique_id=1733393003]
+texture = ExtResource("5_yo1t6")
+
+[node name="Wall3" type="Sprite2D" parent="." unique_id=2103896241]
+texture = ExtResource("6_sumi4")
+
+[node name="Wall4" type="Sprite2D" parent="." unique_id=1441541023]
+texture = ExtResource("7_bnoaj")
+
+[node name="Wall5" type="Sprite2D" parent="." unique_id=1974872422]
+texture = ExtResource("8_x8hoc")
+
+[node name="Wall6" type="Sprite2D" parent="." unique_id=479702054]
+texture = ExtResource("9_fwp2j")

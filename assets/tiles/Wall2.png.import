@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6x7na1g8437d"
-path="res://.godot/imported/HexBorder_top.png-a5f1ed898312492b6f3c995f757425f5.ctex"
+uid="uid://xdpvu2rl8atu"
+path="res://.godot/imported/Wall2.png-79bcaf96b99cca02b191818c6f6c0264.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/HexBorder_top.png"
-dest_files=["res://.godot/imported/HexBorder_top.png-a5f1ed898312492b6f3c995f757425f5.ctex"]
+source_file="res://assets/tiles/Wall2.png"
+dest_files=["res://.godot/imported/Wall2.png-79bcaf96b99cca02b191818c6f6c0264.ctex"]
 
 [params]
 

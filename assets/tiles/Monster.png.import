@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://onbj1wg8b26r"
-path="res://.godot/imported/Icon_chest.png-2aa789f47c1685d7589d83059511dc4f.ctex"
+uid="uid://bk2hm2q5lo1f6"
+path="res://.godot/imported/Monster.png-660eee4e848e315a45f498919dff0e89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/Icon_chest.png"
-dest_files=["res://.godot/imported/Icon_chest.png-2aa789f47c1685d7589d83059511dc4f.ctex"]
+source_file="res://assets/tiles/Monster.png"
+dest_files=["res://.godot/imported/Monster.png-660eee4e848e315a45f498919dff0e89.ctex"]
 
 [params]
 
