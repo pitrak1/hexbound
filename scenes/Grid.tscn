@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b8ayi8ybq5jxi"]
+
+[ext_resource type="Script" uid="uid://onnj0h7ju67o" path="res://scenes/Grid.cs" id="1_lg4wi"]
+
+[node name="Grid" type="Node2D" unique_id=1433108546]
+script = ExtResource("1_lg4wi")

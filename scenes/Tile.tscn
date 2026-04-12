@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d1u2j3n1d5uii"]
+
+[ext_resource type="Texture2D" uid="uid://l6gh7qoo1kkm" path="res://assets/tiles/561Portal.png" id="1_2sjy5"]
+[ext_resource type="Script" uid="uid://bdshpq3j4mvtf" path="res://scenes/Tile.cs" id="2_vhibn"]
+
+[node name="Tile" type="Sprite2D" unique_id=258896466]
+position = Vector2(-1, 1)
+texture = ExtResource("1_2sjy5")
+script = ExtResource("2_vhibn")
+
+[node name="Label" type="Label" parent="." unique_id=733909615]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -447.0
+offset_top = -203.0
+offset_right = -253.0
+offset_bottom = -107.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "0, 0, 0"
+horizontal_alignment = 1
+vertical_alignment = 1
