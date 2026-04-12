@@ -1,4 +1,5 @@
 <TileDeck>
+    <count>90</count>
     <tileIcons>
         <TileIcon>
             <count>6</count>
@@ -33,8 +34,8 @@
             <type>Treasure</type>
         </TileIcon>
         <TileIcon>
-            <count>32</count>
-            <type>None</type>
+            <count>6</count>
+            <type>Event</type>
         </TileIcon>
     </tileIcons>
     <tileNumbers>
@@ -44,10 +45,6 @@
         </numberRange>
     </tileNumbers>
     <tileWalls>
-        <TileWall>
-            <count>32</count>
-            <placement>000000</placement>
-        </TileWall>
         <TileWall>
             <count>6</count>
             <placement>100000</placement>

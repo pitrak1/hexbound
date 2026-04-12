@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dl1ea5jt4y16d"]
 
 [ext_resource type="PackedScene" uid="uid://b8ayi8ybq5jxi" path="res://scenes/Grid.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://dcdoct0n1pb7b" path="res://Main.cs" id="1_uu6xs"]
 
 [node name="Main" type="Node" unique_id=1923412491]
+script = ExtResource("1_uu6xs")
 
 [node name="World" type="Node2D" parent="." unique_id=1090593575]
 

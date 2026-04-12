@@ -1,4 +1,4 @@
 tileIcon = element TileIcon {
     element count { xsd:integer },
-    element type { "Light" | "Dark" | "Fire" | "Water" | "Air" | "Earth" | "Event" | "Monster" | "Treasure" |"None" }
+    element type { "Light" | "Dark" | "Fire" | "Water" | "Air" | "Earth" | "Event" | "Monster" | "Treasure" }
 }

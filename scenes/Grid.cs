@@ -9,7 +9,7 @@ public partial class Grid : Node
 
 	public override void _Ready()
 	{
-		GenerateGrid();
+		// GenerateGrid();
 	}
 
 	private void GenerateGrid()
