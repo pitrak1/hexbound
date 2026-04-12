@@ -1,0 +1,32 @@
+dealDamageEffect = element DealDamageEffect {
+    element value { numberRange },
+    element exModifier { numberRange }?
+}
+
+addArmorEffect = element AddArmorEffect {
+    element value { numberRange }
+}
+
+healDamageEffect = element HealDamageEffect {
+    element value { numberRange }
+}
+
+rootEffect = element RootEffect {
+    element rounds { numberRange },
+}
+
+moveEffect = element MoveEffect {}
+
+knockbackEffect = element KnockbackEffect {
+    element value { numberRange }
+}
+
+lootEffect = element LootEffect {}
+
+untargetableEffect = element UntargetableEffect {}
+
+stunEffect = element StunEffect {
+    element value { numberRange },
+}
+
+pieceEffect = dealDamageEffect | addArmorEffect | healDamageEffect | rootEffect | moveEffect | knockbackEffect | lootEffect | untargetableEffect | alterMovementEffect | stunEffect

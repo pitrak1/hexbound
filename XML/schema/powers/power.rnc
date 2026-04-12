@@ -1,0 +1,10 @@
+start = element Power {
+    element name { text },
+    element type { "Spell" | "Melee" | "Ranged" | "Armor" | "Item" | "Misc" },
+    element elementType { "Light" | "Dark" | "Fire" | "Water" | "Air" | "Earth" | "None" },
+    element targeting { "None" | "LineOfSight" | "Path" | "Absolute" },
+    element rangeDisplay { xsd:string }, # This is just how to display the range on the card. Ranges will need to be grouped by action for the purposes of coding.
+    element shopCost { xsd:integer },
+    element energyCost { xsd:integer },
+    element actions { action }+
+}

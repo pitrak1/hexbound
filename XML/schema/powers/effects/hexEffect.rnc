@@ -1,0 +1,13 @@
+alterHexesEffect = element AlterHexesEffect {
+    element value { numberRange }
+}
+
+consumeElementEffect = element ConsumeElementEffect {}
+
+absorbElementEffect = element AbsorbElementEffect {}
+
+discoverHexesEffect = element DiscoverHexesEffect {
+    element value { numberRange }
+}
+
+hexEffect = alterHexEffect | consumeElementEffect | absorbElementEffect | discoverHexesEffect

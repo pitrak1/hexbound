@@ -1,0 +1,15 @@
+drawCardsEffect = element DrawCardsEffect {
+    element value { numberRange }
+}
+
+buyEffect = element BuyEffect {}
+
+alterMovementEffect = element AlterMovementEffect {
+    element value { numberRange }
+}
+
+alterActionsEffect = element AlterActionsEffect {
+    element value { numberRange }
+}
+
+playerEffect = drawCardsEffect | buyEffect | alterMovementEffect | alterActionsEffect

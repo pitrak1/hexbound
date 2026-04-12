@@ -1,0 +1,31 @@
+numberRange = element NumberRange {
+    element min { xsd:integer },
+    element max { xsd:integer }
+}
+
+actionTargetType = element ActionTargetType {
+    element type { "Non-Boss Enemies" | "Boss Enemies" | "Either Enemies" | "Unique Enemies" | "Players" }
+}
+
+allWithinRangeActionTargetType = element AllWithinRangeActionTarget {
+    element range { numberRange },
+    element targetType { actionTargetType }+
+}
+
+numberOfTargetsActionTargetType = element NumberOfTargetsActionTarget {
+    element range { numberRange },
+    element targetCount { numberRange },
+    element targetType { actionTargetType }+,
+    element unique { xsd:boolean }
+}
+
+actionTarget = element ActionTarget {
+    element range { "NA" | numberRange },
+    element targetCount { numberRange | "All" }
+}
+
+playerActionTarget = element PlayerActionTarget {
+    element name { xsd:string }
+}
+
+target = actionTarget | playerActionTarget | allWithinRangeActionTargetType | numberOfTargetsActionTargetType

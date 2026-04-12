@@ -1,0 +1,5 @@
+start = element TileDeck {
+    element tileIcons { tileIcon }+ 
+    element tileNumbers { numberRange }
+    element tileWalls { tileWall }+
+}

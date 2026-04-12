@@ -1,0 +1,4 @@
+tileIcon = element TileIcon {
+    element count { xsd:integer },
+    element placement { xsd:integer }
+}

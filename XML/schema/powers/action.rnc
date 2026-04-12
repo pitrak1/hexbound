@@ -1,0 +1,31 @@
+# This will be for anything that persists between rounds (buffs, status effects, whatever)
+persistentAction = element persistentAction {
+    element addTrigger { trigger },
+    element actions { action }+,
+    element removeTrigger { trigger }
+}
+
+# This is for things like "If you have 3 or more armor, gain 1 energy" or "Consume an element to..."
+conditionalAction = element ConditionalAction {
+    element conditions { condition }+,
+    element conditionActions { action }+,
+    element elseActions { action }*
+}
+
+# This is for cards that use "OR"
+choiceAction = element ChoiceEffect {
+    element actions { action }+
+}
+
+simpleAction = element SimpleAction {
+    element actions { action }*,
+    element actionTarget { target },
+    element effects { effect }*,
+    element required { xsd:boolean }
+}
+
+# The big thing to note in the language I'm using is:
+# - An "action" is a grouping of effects with a particular target.  Although the actions can have actions within them, the targeting should default to the most specific level.
+# - A "trigger" is any requirement that can be met in the game state AFTER an action is done
+# - A "condition" is any passive or active requirement for an action that can be resolved WHEN an action is done
+action = persistentAction | conditionalAction | choiceAction | simpleAction

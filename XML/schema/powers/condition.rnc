@@ -1,0 +1,13 @@
+consumeElementCondition = element ConsumeElementCondition {
+    element elementType = { "Light" | "Dark" | "Fire" | "Water" | "Air" | "Earth" }
+}
+
+hasPlayedPowerCondition = element HasPlayedPowerCondition {
+    element powerName { xsd:string }
+}
+
+isOnElementCondition = element IsOnElementCondition {
+    element elementType = { "Light" | "Dark" | "Fire" | "Water" | "Air" | "Earth" }
+}
+
+condition = consumeElementCondition

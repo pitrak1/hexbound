@@ -1,0 +1,25 @@
+alterEnergyCostEffect = element AlterEnergyCostEffect {
+    element value { numberRange }
+}
+
+setEnergyCostEffect = element SetEnergyCostEffect {
+    element value { numberRange }
+}
+
+setRangeEffect = element SetRangeEffect {
+    element value { numberRange }
+}
+
+alterRangeEffect = element AlterRangeEffect {
+    element value { numberRange }
+}
+
+alterDamageEffect = element AlterDamageEffect {
+    element value { numberRange }
+}
+
+setDamageEffect = element SetDamageEffect {
+    element value { numberRange }
+}
+
+powerEffect = alterEnergyCostEffect | setEnergyCostEffect | setRangeEffect | alterRangeEffect | alterDamageEffect | setDamageEffect
