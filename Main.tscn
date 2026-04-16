@@ -20,3 +20,8 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="State" type="Label" parent="UI" unique_id=396558616]
+offset_right = 66.0
+offset_bottom = 23.0
+text = "asdfasdf"

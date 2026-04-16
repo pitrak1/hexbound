@@ -10,7 +10,7 @@ public partial class Grid : Node
 
 	private TileDeck? _deck;
 
-	public void GenerateGrid(TileDeck deck)
+	public void Initialize(TileDeck deck)
 	{
 		_deck = deck;
 
@@ -26,6 +26,19 @@ public partial class Grid : Node
 		});
 	}
 
+	public void Explore(Vector2I coords)
+	{
+		if (!_tiles.ContainsKey(coords) || _tiles[coords].IsExplored) return;
+
+		var tileInfo = _deck?.DrawTile();
+		if (tileInfo == null)
+			return;
+
+		_tiles[coords].Initialize(coords, tileInfo);
+		ValidateTile(coords);
+		AddTilesToExplore();
+	}
+
 	private void AddAndValidateTiles(List<Vector2I> coords)
 	{
 		foreach (var coord in coords)
@@ -38,7 +51,9 @@ public partial class Grid : Node
 
 	private void AddTilesToExplore()
 	{
-		foreach (var kvp in _tiles.ToList())
+		var exploredTiles = _tiles.Where(kvp => kvp.Value.IsExplored).ToList();
+
+		foreach (var kvp in exploredTiles)
 		{
 			var position = kvp.Key;
 			var neighborOffsets = position.X % 2 == 0 ? EvenColNeighbors : OddColNeighbors;

@@ -15,6 +15,10 @@ run/main_scene="uid://dl1ea5jt4y16d"
 config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*uid://cm04f2tktmlsy"
+
 [dotnet]
 
 project/assembly_name="Hexbound"
