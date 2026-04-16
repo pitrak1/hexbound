@@ -175,4 +175,13 @@ public partial class Tile : Area2D
 		Info.Walls = newWalls;
 		SetWalls(newWalls);
 	}
+
+	public void RotateCCW()
+	{
+		if (Info is null) return;
+
+		var newWalls = Info.Walls[1..] + Info.Walls[0];
+		Info.Walls = newWalls;
+		SetWalls(newWalls);
+	}
 }

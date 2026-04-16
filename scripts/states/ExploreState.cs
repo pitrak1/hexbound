@@ -1,6 +1,6 @@
 using Godot;
 
-public class ExploreState(Main main) : State(main)
+public class ExploreState(Main main) : MainState(main)
 {
     public override void Enter()
     {
@@ -16,7 +16,7 @@ public class ExploreState(Main main) : State(main)
 
     private void OnTileClicked(Vector2I coordinates)
 	{
-		if (_main.MainGrid is null) return;
-		_main.MainGrid.Explore(coordinates);
+		if (MainInstance.MainGrid is null) return;
+		MainInstance.MainGrid.Explore(coordinates);
 	}
 }

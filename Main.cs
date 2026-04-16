@@ -11,15 +11,15 @@ public partial class Main : Node
 		SelfExplore
     }
 
-	private State? _currentStateInstance;
+	private MainState? _currentStateInstance;
 
 	public Grid? MainGrid { get; private set; }
 	public Label? StateLabel { get; private set; }
-	public Button? InfoButton { get; private set; }
-	public Button? ExploreButton { get; private set; }
-	public Button? SelfExploreButton { get; private set; }
+	public Label? SubstateLabel { get; private set; }
 
-	private Dictionary<States, Func<Main, State>> _stateMap = new Dictionary<States, Func<Main, State>>()
+	public Dictionary<string, Button> HUDButtons { get; private set; } = new Dictionary<string, Button>();
+
+	private Dictionary<States, Func<Main, MainState>> _stateMap = new Dictionary<States, Func<Main, MainState>>()
 	{
 		{ States.Info, (_main) => new InfoState(_main) },
 		{ States.Explore, (_main) => new ExploreState(_main) },
@@ -38,11 +38,21 @@ public partial class Main : Node
 		var rng = new Random();
 		var tileDeck = new TileDeck(rng);
 		StateLabel = GetNode<Label>("UI/State");
-		InfoButton = GetNode<Button>("UI/HUD/InfoButton");
-		ExploreButton = GetNode<Button>("UI/HUD/ExploreButton");
-		SelfExploreButton = GetNode<Button>("UI/HUD/SelfExploreButton");
+
+		LoadHUDButton("InfoButton");
+		LoadHUDButton("ExploreButton");
+		LoadHUDButton("SelfExploreButton");
+		LoadHUDButton("RotateCWButton");
+		LoadHUDButton("RotateCCWButton");
+		LoadHUDButton("ConfirmButton");
+		
 		MainGrid = GetNode<Grid>("World/Grid");
 		MainGrid.Initialize(tileDeck);
 		ChangeState(States.Info);
+	}
+
+	private void LoadHUDButton(string name)
+	{
+		HUDButtons[name] = GetNode<Button>($"UI/HUD/{name}");
 	}
 }

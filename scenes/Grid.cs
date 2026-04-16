@@ -5,8 +5,8 @@ using System.Linq;
 
 public partial class Grid : Node
 {
-	private PackedScene _tileScene = GD.Load<PackedScene>("res://scenes/Tile.tscn");
-	private Dictionary<Vector2I, Tile> _tiles = new Dictionary<Vector2I, Tile>();
+	private PackedScene Tilescene = GD.Load<PackedScene>("res://scenes/Tile.tscn");
+	public Dictionary<Vector2I, Tile> Tiles = new Dictionary<Vector2I, Tile>();
 
 	private TileDeck? _deck;
 
@@ -28,13 +28,13 @@ public partial class Grid : Node
 
 	public void Explore(Vector2I coords)
 	{
-		if (!_tiles.ContainsKey(coords) || _tiles[coords].IsExplored) return;
+		if (!Tiles.ContainsKey(coords) || Tiles[coords].IsExplored) return;
 
 		var tileInfo = _deck?.DrawTile();
 		if (tileInfo == null)
 			return;
 
-		_tiles[coords].Initialize(coords, tileInfo);
+		Tiles[coords].Initialize(coords, tileInfo);
 		ValidateTile(coords);
 		AddTilesToExplore();
 	}
@@ -51,7 +51,7 @@ public partial class Grid : Node
 
 	private void AddTilesToExplore()
 	{
-		var exploredTiles = _tiles.Where(kvp => kvp.Value.IsExplored).ToList();
+		var exploredTiles = Tiles.Where(kvp => kvp.Value.IsExplored).ToList();
 
 		foreach (var kvp in exploredTiles)
 		{
@@ -60,13 +60,13 @@ public partial class Grid : Node
 			var neighborCoordsByDirection = neighborOffsets.Select((offset, index) => (position + offset, index)).ToDictionary(x => x.Item2 + 1, x => x.Item1);
 
 			foreach (var (direction, neighbor) in neighborCoordsByDirection) {
-				if (!_tiles.ContainsKey(neighbor) && !_tiles[position].HasWallInDirection(direction))
+				if (!Tiles.ContainsKey(neighbor) && !Tiles[position].HasWallInDirection(direction))
 				{
-					Tile tile = _tileScene.Instantiate<Tile>();
+					Tile tile = Tilescene.Instantiate<Tile>();
 					AddChild(tile);
 					tile.InitializeEmpty(neighbor);
 					tile.Position = GetPositionFromCoordinates(neighbor);
-					_tiles[neighbor] = tile;
+					Tiles[neighbor] = tile;
 				}
 			}
 		}
@@ -78,7 +78,7 @@ public partial class Grid : Node
 		var attempts = 0;
 		while (!isValid && attempts < 6)
 		{
-			_tiles[coord].RotateCW();
+			Tiles[coord].RotateCW();
 			isValid = IsTileValid(coord);
 			attempts++;
 		}
@@ -102,7 +102,7 @@ public partial class Grid : Node
 		new Vector2I(-1, 1),  // NW
 	};
 
-	private bool IsTileValid(Vector2I coord)
+	public bool IsTileValid(Vector2I coord)
 	{
 		var neighborOffsets = coord.X % 2 == 0 ? EvenColNeighbors : OddColNeighbors;
 		var neighborCoordsByDirection = neighborOffsets.Select((offset, index) => (coord + offset, index)).ToDictionary(x => x.Item2 + 1, x => x.Item1);
@@ -111,19 +111,19 @@ public partial class Grid : Node
 			var direction = kvp.Key;
 			var reverse = ((kvp.Key - 1 + 3) % 6) + 1;
 			var neighborCoords = kvp.Value;
-			if (!_tiles.ContainsKey(neighborCoords) || !_tiles[neighborCoords].IsExplored) return false;
-			var tileWallBlocking = _tiles[coord].HasWallInDirection(direction);
-			var neighborWallBlocking = _tiles[neighborCoords].HasWallInDirection(reverse);
+			if (!Tiles.ContainsKey(neighborCoords) || !Tiles[neighborCoords].IsExplored) return false;
+			var tileWallBlocking = Tiles[coord].HasWallInDirection(direction);
+			var neighborWallBlocking = Tiles[neighborCoords].HasWallInDirection(reverse);
 			return !tileWallBlocking && !neighborWallBlocking;
 		});
 	}
 
 	private void AddTile(Vector2I coords, bool isPortal = false)
 	{
-		if (_tiles.ContainsKey(coords))
+		if (Tiles.ContainsKey(coords))
 			return;
 
-		Tile tile = _tileScene.Instantiate<Tile>();
+		Tile tile = Tilescene.Instantiate<Tile>();
 		AddChild(tile);
 		if (isPortal)
 		{
@@ -138,7 +138,7 @@ public partial class Grid : Node
 		}
 
 		tile.Position = GetPositionFromCoordinates(coords);
-		_tiles[coords] = tile;
+		Tiles[coords] = tile;
 	}
 
 	private Vector2 GetPositionFromCoordinates(Vector2I coords)
