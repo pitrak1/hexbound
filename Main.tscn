@@ -21,7 +21,31 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="InfoButton" type="Button" parent="UI/HUD" unique_id=449481179]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 474.0
+offset_right = 240.0
+offset_bottom = 505.0
+text = "Info (Esc)"
+
+[node name="ExploreButton" type="Button" parent="UI/HUD" unique_id=115436941]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 473.0
+offset_right = 393.0
+offset_bottom = 504.0
+text = "Explore (Q)"
+
+[node name="SelfExploreButton" type="Button" parent="UI/HUD" unique_id=1729701205]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 476.0
+offset_right = 535.0
+offset_bottom = 507.0
+text = "Self Explore (W)"
+
 [node name="State" type="Label" parent="UI" unique_id=396558616]
 offset_right = 66.0
 offset_bottom = 23.0
-text = "asdfasdf"
+text = "State"

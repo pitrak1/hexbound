@@ -1,17 +1,16 @@
 using Godot;
 
-public class InfoSelectState(Main main) : State(main)
+public class SelfExploreState(Main main) : State(main)
 {
     public override void Enter()
     {
-        if (_main.StateLabel is not null)
-            _main.StateLabel.Text = "InfoSelect";
-
+        EnterUpdateGUI(Main.States.SelfExplore);
         EventBus.Instance!.TileClicked += OnTileClicked;
     }
 
     public override void Exit()
     {
+        ExitUpdateGUI(Main.States.SelfExplore);
         EventBus.Instance!.TileClicked -= OnTileClicked;
     }
 
