@@ -46,6 +46,7 @@ offset_bottom = 507.0
 text = "Self Explore (W)"
 
 [node name="RotateCWButton" type="Button" parent="UI/HUD" unique_id=351016887]
+visible = false
 layout_mode = 0
 offset_left = 814.0
 offset_top = 241.0
@@ -55,6 +56,7 @@ text = "Rotate CW
 "
 
 [node name="RotateCCWButton" type="Button" parent="UI/HUD" unique_id=1676254806]
+visible = false
 layout_mode = 0
 offset_left = 172.0
 offset_top = 251.0
@@ -64,6 +66,7 @@ text = "Rotate CCW
 "
 
 [node name="ConfirmButton" type="Button" parent="UI/HUD" unique_id=647294916]
+visible = false
 layout_mode = 0
 offset_left = 510.0
 offset_top = 394.0

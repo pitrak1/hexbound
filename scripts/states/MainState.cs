@@ -11,7 +11,8 @@ public abstract class MainState(Main main)
     {
         { Main.States.Info, "Info" },
         { Main.States.Explore, "Explore" },
-        { Main.States.SelfExplore, "SelfExplore" }
+        { Main.States.SelfExplore, "SelfExplore" },
+        { Main.States.Pathfind, "Pathfind" },
     };
 
     protected void EnterUpdateGUI(Main.States state)

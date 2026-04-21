@@ -8,7 +8,8 @@ public partial class Main : Node
     {
         Info,
 		Explore,
-		SelfExplore
+		SelfExplore,
+		Pathfind
     }
 
 	private MainState? _currentStateInstance;
@@ -23,7 +24,8 @@ public partial class Main : Node
 	{
 		{ States.Info, (_main) => new InfoState(_main) },
 		{ States.Explore, (_main) => new ExploreState(_main) },
-		{ States.SelfExplore, (_main) => new SelfExploreState(_main) }
+		{ States.SelfExplore, (_main) => new SelfExploreState(_main) },
+		{ States.Pathfind, (_main) => new PathfindState(_main) }
 	};
 
 	public void ChangeState(States newState)
