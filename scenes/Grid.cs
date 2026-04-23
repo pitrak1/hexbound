@@ -5,6 +5,11 @@ using System.Linq;
 
 public partial class Grid : Node
 {
+	// q axis is left to right
+	// r axis is top right to bottom left
+	// s axis is bottom right to top left
+	// q + r + s = 0
+
 	private PackedScene Tilescene = GD.Load<PackedScene>("res://scenes/Tile.tscn");
 	public Dictionary<Vector2I, Tile> Tiles = new Dictionary<Vector2I, Tile>();
 
@@ -16,14 +21,7 @@ public partial class Grid : Node
 
 		AddTile(new Vector2I(0, 0), true);
 
-		AddAndValidateTiles(new List<Vector2I> {
-			new Vector2I(0, 1),
-			new Vector2I(1, 0),
-			new Vector2I(1, -1),
-			new Vector2I(0, -1),
-			new Vector2I(-1, -1),
-			new Vector2I(-1, 0),
-		});
+		AddAndValidateTiles(Directions.ToList());
 	}
 
 	public void Explore(Vector2I coords)
@@ -52,23 +50,30 @@ public partial class Grid : Node
 	private void AddTilesToExplore()
 	{
 		var exploredTiles = Tiles.Where(kvp => kvp.Value.IsExplored).ToList();
+		var coordinatesToAdd = new List<Vector2I>();
 
 		foreach (var kvp in exploredTiles)
 		{
-			var position = kvp.Key;
-			var neighborOffsets = position.X % 2 == 0 ? EvenColNeighbors : OddColNeighbors;
-			var neighborCoordsByDirection = neighborOffsets.Select((offset, index) => (position + offset, index)).ToDictionary(x => x.Item2 + 1, x => x.Item1);
-
-			foreach (var (direction, neighbor) in neighborCoordsByDirection) {
-				if (!Tiles.ContainsKey(neighbor) && !Tiles[position].HasWallInDirection(direction))
+			var coordinates = kvp.Key;
+			for (var direction = 0; direction < 6; direction++)
+			{
+				var neighborCoords = coordinates + Directions[direction];
+				if (!Tiles.ContainsKey(neighborCoords) &&
+					!Tiles[coordinates].HasWallInDirection(direction) &&
+					!coordinatesToAdd.Contains(neighborCoords))
 				{
-					Tile tile = Tilescene.Instantiate<Tile>();
-					AddChild(tile);
-					tile.InitializeEmpty(neighbor);
-					tile.Position = GetPositionFromCoordinates(neighbor);
-					Tiles[neighbor] = tile;
+					coordinatesToAdd.Add(neighborCoords);
 				}
 			}
+		}
+
+		foreach (var coord in coordinatesToAdd)
+		{
+			Tile tile = Tilescene.Instantiate<Tile>();
+			AddChild(tile);
+			tile.InitializeEmpty(coord);
+			tile.Position = GetPositionFromCoordinates(coord);
+			Tiles[coord] = tile;
 		}
 	}
 
@@ -84,38 +89,45 @@ public partial class Grid : Node
 		}
 	}
 
-	private static readonly Vector2I[] EvenColNeighbors = {
+	private static readonly Vector2I[] Directions = {
 		new Vector2I(0, 1),  // N
-		new Vector2I(1, 0),  // NE
-		new Vector2I(1, -1),  // SE
+		new Vector2I(1, 1),  // NE
+		new Vector2I(1, 0),  // SE
 		new Vector2I(0, -1),  // S
 		new Vector2I(-1, -1),  // SW
 		new Vector2I(-1, 0),  // NW
 	};
 
-	private static readonly Vector2I[] OddColNeighbors = {
-		new Vector2I(0, 1),  // N
-		new Vector2I(1, 1),  // NE
-		new Vector2I(1, 0),  // SE
-		new Vector2I(0, -1),  // S
-		new Vector2I(-1, 0),  // SW
-		new Vector2I(-1, 1),  // NW
-	};
-
 	public bool IsTileValid(Vector2I coord)
 	{
-		var neighborOffsets = coord.X % 2 == 0 ? EvenColNeighbors : OddColNeighbors;
-		var neighborCoordsByDirection = neighborOffsets.Select((offset, index) => (coord + offset, index)).ToDictionary(x => x.Item2 + 1, x => x.Item1);
-		return neighborCoordsByDirection.Any(kvp =>
+		for (var direction = 0; direction < 6; direction++)
 		{
-			var direction = kvp.Key;
-			var reverse = ((kvp.Key - 1 + 3) % 6) + 1;
-			var neighborCoords = kvp.Value;
-			if (!Tiles.ContainsKey(neighborCoords) || !Tiles[neighborCoords].IsExplored) return false;
-			var tileWallBlocking = Tiles[coord].HasWallInDirection(direction);
-			var neighborWallBlocking = Tiles[neighborCoords].HasWallInDirection(reverse);
-			return !tileWallBlocking && !neighborWallBlocking;
-		});
+			var neighborCoords = coord + Directions[direction];
+			if (IsTilePresentAndExplored(neighborCoords) && !IsWallBlockingNeighbor(coord, direction))
+				return true;
+		}
+		return false;
+	}
+
+	private bool IsTilePresentAndExplored(Vector2I coord)
+	{
+		return Tiles.ContainsKey(coord) && Tiles[coord].IsExplored;
+	}
+
+	private bool IsWallBlockingNeighbor(Vector2I coord, int direction)
+	{
+		var neighborCoords = coord + Directions[direction];
+
+		if (!IsTilePresentAndExplored(neighborCoords)) return false;
+
+		var tileWallBlocking = Tiles[coord].HasWallInDirection(direction);
+		var neighborWallBlocking = Tiles[neighborCoords].HasWallInDirection(GetOppositeDirection(direction));
+		return tileWallBlocking || neighborWallBlocking;
+	}
+
+	private int GetOppositeDirection(int direction)
+	{
+		return (direction + 3) % 6;
 	}
 
 	private void AddTile(Vector2I coords, bool isPortal = false)
@@ -143,9 +155,16 @@ public partial class Grid : Node
 
 	private Vector2 GetPositionFromCoordinates(Vector2I coords)
 	{
-		// Flat-top hex: width=700, height=606, odd columns shifted down by height/2
-		float x = coords.X * (700f * 0.75f);
-		float y = -(coords.Y * 606f + (Math.Abs(coords.X) % 2 != 0 ? 303f : 0f));
+		// flat top hexes, 700x606
+		var q = coords.X;
+		var r = coords.Y;
+		// Horizontal distance beween adjacent hex centers
+		var horizontalDistance = 525;
+		// Vertical distance between adjacent hex centers
+		var verticalDistance = 303;
+
+		var x = q * horizontalDistance;
+		var y = (q + -r * 2) * verticalDistance;
 		return new Vector2(x, y);
 	}
 }

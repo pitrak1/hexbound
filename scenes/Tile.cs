@@ -164,7 +164,7 @@ public partial class Tile : Area2D
 		if (Info is null)
 			return false;
 
-		return Info.Walls[direction - 1] == '1';
+		return Info.Walls[direction] == '1';
 	}
 
 	public void RotateCW()
