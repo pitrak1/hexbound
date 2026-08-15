@@ -1,6 +1,6 @@
 using Godot;
 
-public class InfoState(Main main) : MainState(main)
+public class InfoState(Main main) : MainSubstate(main)
 {
     public override void Enter()
     {

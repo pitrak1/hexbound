@@ -1,9 +1,10 @@
 using Godot;
 
-public class ExploreState(Main main) : MainState(main)
+public class ExploreState(Main main) : MainSubstate(main)
 {
     public override void Enter()
     {
+        
         EnterUpdateGUI(Main.States.Explore);
         EventBus.Instance!.TileClicked += OnTileClicked;
     }

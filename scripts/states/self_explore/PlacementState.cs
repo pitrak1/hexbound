@@ -32,6 +32,24 @@ public class PlacementState(SelfExploreState stateInstance) : SelfExploreSubstat
     public override void Exit()
     {   
         ExitUpdateGUI(SelfExploreState.States.Placement);
+
+        if (_stateInstance.MainInstance.HUDButtons.TryGetValue("RotateCWButton", out var rotateCWButton))
+        {
+            rotateCWButton.Visible = false;
+            rotateCWButton.Pressed -= OnRotateCWPressed;
+        }
+
+        if (_stateInstance.MainInstance.HUDButtons.TryGetValue("RotateCCWButton", out var rotateCCWButton))
+        {
+            rotateCCWButton.Visible = false;
+            rotateCCWButton.Pressed -= OnRotateCCWPressed;
+        }
+
+        if (_stateInstance.MainInstance.HUDButtons.TryGetValue("ConfirmButton", out var confirmButton))
+        {
+            confirmButton.Visible = false;
+            confirmButton.Pressed -= OnConfirmPressed;
+        }
     }
 
     private void OnRotateCWPressed()
@@ -58,6 +76,7 @@ public class PlacementState(SelfExploreState stateInstance) : SelfExploreSubstat
     
     private void OnConfirmPressed()
     {
+        ExitUpdateGUI(SelfExploreState.States.Placement);
         _stateInstance.MainInstance.ChangeState(Main.States.Info);
     }
 }

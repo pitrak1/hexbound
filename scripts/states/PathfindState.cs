@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public class PathfindState(Main main) : MainState(main)
+public class PathfindState(Main main) : MainSubstate(main)
 {
     public enum States
     {

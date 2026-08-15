@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public class SelfExploreState(Main main) : MainState(main)
+public class SelfExploreState(Main main) : MainSubstate(main)
 {
     public enum States
     {

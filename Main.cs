@@ -12,7 +12,7 @@ public partial class Main : Node
 		Pathfind
     }
 
-	private MainState? _currentStateInstance;
+	private MainSubstate? _currentStateInstance;
 
 	public Grid? MainGrid { get; private set; }
 	public Label? StateLabel { get; private set; }
@@ -20,7 +20,7 @@ public partial class Main : Node
 
 	public Dictionary<string, Button> HUDButtons { get; private set; } = new Dictionary<string, Button>();
 
-	private Dictionary<States, Func<Main, MainState>> _stateMap = new Dictionary<States, Func<Main, MainState>>()
+	private Dictionary<States, Func<Main, MainSubstate>> _stateMap = new Dictionary<States, Func<Main, MainSubstate>>()
 	{
 		{ States.Info, (_main) => new InfoState(_main) },
 		{ States.Explore, (_main) => new ExploreState(_main) },

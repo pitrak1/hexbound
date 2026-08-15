@@ -1,6 +1,7 @@
+using System;
 using System.Collections.Generic;
 
-public abstract class MainState(Main main)
+public abstract class MainSubstate(Main main)
 {
     public Main MainInstance { get; private set; } = main;
 
@@ -14,6 +15,46 @@ public abstract class MainState(Main main)
         { Main.States.SelfExplore, "SelfExplore" },
         { Main.States.Pathfind, "Pathfind" },
     };
+
+    protected void UpdateStateLabel(Main.States state)
+    {
+        if (MainInstance.StateLabel is not null)
+            MainInstance.StateLabel.Text = _stateNames[state];
+    }
+
+    protected void ConnectButton(string buttonName, Action handler)
+    {
+        if (MainInstance.HUDButtons.TryGetValue(buttonName, out var button))
+        {
+            button.Visible = true;
+            button.Pressed += handler;
+        }
+    }
+
+    protected void DisableButton(string buttonName)
+    {
+        if (MainInstance.HUDButtons.TryGetValue(buttonName, out var button))
+        {
+            button.Disabled = true;
+        }
+    }
+
+    protected void EnableButton(string buttonName)
+    {
+        if (MainInstance.HUDButtons.TryGetValue(buttonName, out var button))
+        {
+            button.Disabled = false;
+        }
+    }
+
+    protected void DisconnectButton(string buttonName, Action handler)
+    {
+        if (MainInstance.HUDButtons.TryGetValue(buttonName, out var button))
+        {
+            button.Visible = false;
+            button.Pressed -= handler;
+        }
+    }
 
     protected void EnterUpdateGUI(Main.States state)
     {
@@ -60,17 +101,17 @@ public abstract class MainState(Main main)
             selfExploreButton.Pressed -= OnSelfExploreButtonPressed;
     }
 
-    private void OnInfoButtonPressed()
+    protected void OnInfoButtonPressed()
 	{
         MainInstance.ChangeState(Main.States.Info);
 	}
 
-    private void OnExploreButtonPressed()
+    protected void OnExploreButtonPressed()
 	{
         MainInstance.ChangeState(Main.States.Explore);
 	}
 
-    private void OnSelfExploreButtonPressed()
+    protected void OnSelfExploreButtonPressed()
     {
         MainInstance.ChangeState(Main.States.SelfExplore);
     }
